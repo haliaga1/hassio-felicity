@@ -44,7 +44,7 @@
 | `battVolt` / `emsVoltage` | Battery voltage | V | measurement | voltage |
 | `battCurr` / `emsCurrent` | Battery current | A | measurement | current |
 | `bmsPower` / `emsPower` | Battery power | W | measurement | power |
-| `battCapacity` | Battery capacity | kWh | — | energy |
+| `battCapacity` | Battery capacity | Ah | — | — |
 | `remainingBatteryEnergy1` | Battery remaining energy | kWh | — | energy |
 | `bmsChargingState` | Battery charging state | — | — | enum |
 | `maxVoltage2bms` / `minVoltage2bms` | Maximum/Minimum cell voltage | V | measurement | voltage |
