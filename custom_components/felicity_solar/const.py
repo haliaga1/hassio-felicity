@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import timedelta
 from typing import Final
 
+from .vendor.felicity_client.const import EU_WS_URL, INT_WS_URL
+
 DOMAIN: Final = "felicity_solar"
 
 #: Configuration keys stored in the config entry.
@@ -35,8 +37,8 @@ API_URLS: Final[dict[str, str]] = {
     "EU": "https://shine-api.felicitysolar.com",
 }
 WS_URLS: Final[dict[str, str]] = {
-    "INT": "wss://shine-api.felicitysolar.com",
-    "EU": "wss://shine-api.felicitysolar.com",
+    "INT": INT_WS_URL,
+    "EU": EU_WS_URL,
 }
 
 DEFAULT_SCAN_INTERVAL_TIMEDELTA: Final = timedelta(seconds=DEFAULT_SCAN_INTERVAL)

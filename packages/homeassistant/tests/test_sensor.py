@@ -159,6 +159,25 @@ async def test_the_battery_sensors(hass: HomeAssistant, mock_config_entry: MockC
 
 @pytest.mark.usefixtures("enable_custom_integrations")
 @respx.mock
+async def test_the_battery_capacity_is_reported_in_ah(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """The nominal capacity is the vendor's Ah figure, not an energy value."""
+    register_api()
+    mock_config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    payload = load_fixture("snapshot_battery.json")
+
+    capacity = hass.states.get(entity_id(hass, f"{battery_sn()}_battery_capacity"))
+    assert capacity is not None
+    assert capacity.attributes["unit_of_measurement"] == "Ah"
+    assert float(capacity.state) == pytest.approx(float(payload["battCapacity"]))
+
+
+@pytest.mark.usefixtures("enable_custom_integrations")
+@respx.mock
 async def test_the_cell_voltages_are_in_volts(
     hass: HomeAssistant, mock_config_entry: MockConfigEntry
 ) -> None:

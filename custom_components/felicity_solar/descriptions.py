@@ -132,7 +132,7 @@ def _battery_power(snapshot: Snapshot) -> float | None:
 
 
 def _battery_capacity(snapshot: Snapshot) -> float | None:
-    return snapshot.battery.capacity_kwh
+    return snapshot.battery.capacity_raw
 
 
 def _battery_remaining_energy(snapshot: Snapshot) -> float | None:
@@ -402,11 +402,11 @@ SENSOR_DESCRIPTIONS: tuple[FelicitySensorEntityDescription, ...] = (
     FelicitySensorEntityDescription(
         key="battery_capacity",
         translation_key="battery_capacity",
-        device_class=SensorDeviceClass.ENERGY,
+        device_class=None,
         # A quantity, not a flow: it has no statistics state class.
         state_class=None,
-        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        suggested_display_precision=2,
+        native_unit_of_measurement="Ah",
+        suggested_display_precision=0,
         value_fn=_battery_capacity,
         product_types=_BATTERY_TYPES,
     ),
